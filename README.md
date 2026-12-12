@@ -2,6 +2,8 @@
 
 A Laravel API and Artisan command for comparing ERP inventory snapshots with physical warehouse counts. Each submitted batch produces a persistent, SKU-sorted discrepancy report. The CLI previews the same calculations before import.
 
+![Laravel Artisan output comparing expected and counted inventory](docs/preview.webp)
+
 ## Run locally
 
 Requires PHP 8.4, Composer and PDO SQLite. On a fresh clone:
