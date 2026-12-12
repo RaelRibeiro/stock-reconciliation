@@ -4,7 +4,7 @@ declare(strict_types=1);
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Http\Request;
-use StockReconciliation\Snapshot;
+use StockReconciliation\Stock\StockSnapshot;
 
 require __DIR__.'/../vendor/autoload.php';
 
@@ -45,5 +45,5 @@ verify(callApi($kernel, 'POST', 'warehouse-a', $header."FILTER-01,3,0\n")[0] ===
 verify(callApi($kernel, 'POST', 'invalid', $header.implode($lines).$lines[0])[0] === 422, 'Duplicate SKU was accepted');
 verify(callApi($kernel, 'GET', 'invalid')[0] === 404, 'Invalid batch was saved');
 verify(callApi($kernel, 'GET', 'warehouse-a') === [200, $report], 'Stored report changed');
-verify(Snapshot::parse("\xEF\xBB\xBF".$header.$lines[0])['VALVE-02']['difference'] === 2, 'UTF-8 BOM failed');
+verify(StockSnapshot::parse("\xEF\xBB\xBF".$header.$lines[0])['VALVE-02']['difference'] === 2, 'UTF-8 BOM failed');
 echo "Verified Laravel routes, migration, discrepancy calculation, idempotency and validation.\n";

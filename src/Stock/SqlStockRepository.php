@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace StockReconciliation;
+namespace StockReconciliation\Stock;
 
 use DomainException;
 use Illuminate\Support\Facades\DB;
 
-final class Ledger
+final class SqlStockRepository implements StockRepository
 {
     public function commit(string $batch, array $rows): bool
     {

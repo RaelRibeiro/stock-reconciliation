@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace StockReconciliation;
+namespace StockReconciliation\Stock;
 
 use InvalidArgumentException;
 
-final class Snapshot
+final class StockSnapshot
 {
     public const MAX_BYTES = 1000000;
 
