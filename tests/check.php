@@ -17,8 +17,10 @@ function verify(bool $passed, string $message): void
 
 $app = require __DIR__.'/../bootstrap/app.php';
 $app->make(ConsoleKernel::class)->bootstrap();
-$app['config']->set('database.default', 'sqlite');
-$app['config']->set('database.connections.sqlite.database', ':memory:');
+if (getenv('STOCK_TEST_MYSQL') !== '1') {
+    $app['config']->set('database.default', 'sqlite');
+    $app['config']->set('database.connections.sqlite.database', ':memory:');
+}
 $app['config']->set('logging.default', 'stderr');
 verify($app->make(ConsoleKernel::class)->call('migrate', ['--force' => true]) === 0, 'Migration failed');
 $kernel = $app->make(HttpKernel::class);
