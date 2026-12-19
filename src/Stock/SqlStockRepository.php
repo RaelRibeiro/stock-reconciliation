@@ -32,11 +32,17 @@ final class SqlStockRepository implements StockRepository
     public function report(string $batch): ?array
     {
         $batch = strtolower($batch);
-        if (!DB::table('batches')->where('id', $batch)->exists()) {
-            return null;
-        }
         $rows = DB::table('counts')->where('batch_id', $batch)->orderBy('sku')
             ->get(['sku', 'expected', 'counted', 'difference']);
-        return ['batch' => $batch, 'discrepancies' => $rows->where('difference', '!=', 0)->count(), 'rows' => $rows];
+        if ($rows->isEmpty() && !DB::table('batches')->where('id', $batch)->exists()) {
+            return null;
+        }
+        $discrepancies = 0;
+        foreach ($rows as $row) {
+            if ((int) $row->difference !== 0) {
+                ++$discrepancies;
+            }
+        }
+        return ['batch' => $batch, 'discrepancies' => $discrepancies, 'rows' => $rows];
     }
 }

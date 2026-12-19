@@ -4,6 +4,15 @@ A Laravel API and Artisan command for comparing ERP inventory snapshots with phy
 
 ![Laravel Artisan output comparing expected and counted inventory](docs/preview.webp)
 
+## Measuring reconciliation
+
+```mermaid
+flowchart LR
+ A[ERP and physical count CSV] --> B[Validation] --> C[Atomic batch] --> D[Discrepancy report]
+```
+
+Run `php tests/load.php` for a 500-SKU in-memory SQLite report with 50 discrepancies. The benchmark checks row and discrepancy counts across ten warm-ups and 200 timed reads. The [baseline](benchmarks/before.json) performed an existence query and collection filtering. The [optimized version](benchmarks/after.json) counts in a single pass and only checks existence for empty results. The local p95 fell from 2.209 to 0.552 ms. Import, network and MySQL costs are outside this sample.
+
 ## Run locally
 
 Requires PHP 8.4, Composer and PDO SQLite. On a fresh clone:
